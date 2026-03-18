@@ -72,7 +72,7 @@ This downloads the pre-converted DeOldify Artistic model (~243 MB).
 ### 2. Build from source
 
 ```bash
-cargo install --locked deoldify-gui
+cargo install --locked deoldify
 ```
 
 ## Usage
