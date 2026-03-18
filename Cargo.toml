@@ -6,7 +6,7 @@ description = "A Rust tool that colorizes grayscale and black-and-white images u
 homepage = "https://github.com/newca12/deoldify"
 repository = "https://github.com/newca12/deoldify.git"
 keywords = ["deoldify", "image", "colorization", "onnx"]
-categories = ["gui", "image-processing"]
+categories = ["gui", "graphics"]
 edition = "2024"
 license = "GPL-3.0-or-later"
 

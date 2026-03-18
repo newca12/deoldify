@@ -64,33 +64,23 @@ GPU acceleration via CUDA execution provider is planned but not yet implemented.
 ### 1. Download the ONNX model
 
 ```bash
-mkdir -p model
-wget -O model/deoldify.onnx https://github.com/instant-high/deoldify-onnx/releases/download/deoldify-onnx/deoldify.onnx
+wget -O deoldify.onnx https://github.com/instant-high/deoldify-onnx/releases/download/deoldify-onnx/deoldify.onnx
 ```
 
-This downloads the pre-converted DeOldify Artistic model (~243 MB) into the `model/` directory.
+This downloads the pre-converted DeOldify Artistic model (~243 MB).
 
 ### 2. Build from source
 
 ```bash
-git clone https://github.com/user/deoldify.git
-cd deoldify
-cargo build --release
+cargo install --locked deoldify-gui
 ```
-
-The first build downloads the ONNX Runtime 1.24 static library (~200 MB) automatically. Subsequent builds are cached.
-
-This produces two binaries in `./target/release/`:
-
-- `deoldify` — command-line interface
-- `deoldify-gui` — graphical interface (built with [iced](https://iced.rs))
 
 ## Usage
 
 ### GUI (graphical interface)
 
 ```bash
-./target/release/deoldify-gui
+deoldify-gui
 ```
 
 The GUI opens a 1000x700 window with a dark theme. The workflow is:
@@ -105,7 +95,7 @@ The status bar at the bottom shows progress and any errors.
 ### CLI (command-line)
 
 ```bash
-./target/release/deoldify -i <input> -o <output> -m <model>
+deoldify -i <input> -o <output> -m <model>
 ```
 
 #### Options
@@ -120,10 +110,10 @@ The status bar at the bottom shows progress and any errors.
 
 ```bash
 # Colorize a single photo
-./target/release/deoldify -i old_photo.jpg -o colorized.jpg -m model/deoldify.onnx
+deoldify -i old_photo.jpg -o colorized.jpg -m model/deoldify.onnx
 
 # Use PNG for lossless output
-./target/release/deoldify -i scan.tiff -o colorized.png -m model/deoldify.onnx
+deoldify -i scan.tiff -o colorized.png -m model/deoldify.onnx
 ```
 
 #### Output
