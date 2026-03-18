@@ -1,0 +1,33 @@
+[package]
+name = "deoldify"
+version = "0.1.0"
+authors = ["Olivier ROLAND <newca12@users.noreply.github.com>"]
+description = "A Rust tool that colorizes grayscale and black-and-white images using the DeOldify model and the ONNX Runtime."
+homepage = "https://github.com/newca12/deoldify"
+repository = "https://github.com/newca12/deoldify.git"
+keywords = ["deoldify", "image", "colorization", "onnx"]
+categories = ["gui", "image-processing"]
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[lib]
+name = "deoldify"
+path = "src/lib.rs"
+
+[[bin]]
+name = "deoldify"
+path = "src/bin/cli.rs"
+
+[[bin]]
+name = "deoldify-gui"
+path = "src/bin/gui.rs"
+
+[dependencies]
+ort = { version = "=2.0.0-rc.12", features = ["ndarray"] }
+ndarray = "0.17"
+image = "0.25"
+palette = "0.7"
+clap = { version = "4.6.0", features = ["derive"] }
+iced = { version = "0.14", features = ["image", "tokio"] }
+rfd = "0.17.2"
+tokio = { version = "1.50.0", features = ["rt-multi-thread"] }
